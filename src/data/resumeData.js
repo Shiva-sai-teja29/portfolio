@@ -1,5 +1,5 @@
 export const profile = {
-  name: 'Shiva Sai Teja Paripelli', mono: 'SP', location: 'Hyderabad, Telangana, India',
+  name: 'Shiva Sai Teja Paripelli', mono: 'SP', photo: 'profile.jpg', location: 'Hyderabad, Telangana, India',
   headline: 'I build and operate Java and Spring Boot services for transportation and logistics.',
   summary: 'Software engineer with 3+ years on enterprise microservices for a Fortune 500 platform: REST APIs, Apache Kafka, SQL tuning, production observability and React frontends.',
   availability: 'Open to Backend / Full-Stack / AI Engineering roles',
@@ -13,29 +13,31 @@ export const stack = {
   data: ['Azure SQL', 'PostgreSQL', 'MongoDB', 'Redis'],
   ops: ['AWS', 'Docker', 'Jenkins', 'Datadog', 'Splunk'],
 };
-// Fill in `live` and `repo` URLs. Empty `live` hides the demo button; empty `repo` links to your GitHub profile.
+// Empty `live` shows a "Source only" badge instead of the button.
+const gh = 'https://github.com/Shiva-sai-teja29';
+const links = (name, live = '') => ({ live, repo: `${gh}/${name}`, details: `${gh}/${name}/blob/main/README.md` });
 export const projects = [
-  { title: 'FinTrack', live: '', repo: '', tags: ['Java','Spring Boot','Spring Security','JWT','Actuator','Docker','React','TypeScript','Netlify'],
+  { title: 'FinTrack', ...links('FinTrack', 'https://daily-finance-tracking.netlify.app/'), tags: ['Java','Spring Boot','Spring Security','JWT','Actuator','Docker','React','TypeScript','Netlify'],
     context: 'A full-stack personal finance management platform, live in production.',
     highlights: ['Layered Spring Boot backend with REST APIs','Stateless JWT with short-lived access and refresh tokens','Versioned, rollback-safe Docker releases (v1.2 to v1.4+)'],
     flow: ['React + TypeScript','REST API','Controller','Service','Repository','Database'],
     deep: ['Frontend and backend deploy independently through two CI/CD pipelines.','Scheduled jobs purge tokens.','Actuator exposes health and metrics endpoints.'] },
-  { title: 'Kafka with Spring Boot', live: '', repo: '', tags: ['Apache Kafka','KRaft','Spring Boot','JPA'],
+  { title: 'Kafka with Spring Boot', ...links('Kafka-Springboot'), tags: ['Apache Kafka','KRaft','Spring Boot','JPA'],
     context: 'Event-driven messaging, focused on delivery reliability.',
     highlights: ['Producer and consumer microservices','Dead-letter topics','Manual offset commits'],
     flow: ['Producer','Kafka topic','Consumer','JPA persistence'],
     deep: ['Runs on a local KRaft-mode cluster.','Manual offset commits control when a message counts as processed.','Dead-letter topics isolate failed messages.'] },
-  { title: 'University Market Place', live: '', repo: '', tags: ['Spring Boot','PostgreSQL','JWT','OAuth2','RBAC'],
+  { title: 'University Market Place', ...links('UniversityMarketPlace'), tags: ['Spring Boot','PostgreSQL','JWT','OAuth2','RBAC'],
     context: 'A marketplace backend needing sign-in and context-aware permissions.',
     highlights: ['Normalized multi-level PostgreSQL schema','Full REST API','Stateless JWT and Google OAuth2'],
     flow: ['Client','Google OAuth2 / JWT','RBAC check','REST API','PostgreSQL'],
     deep: ['Permissions are checked by context, not only by role name.'] },
-  { title: 'Spring AI with Ollama', live: '', repo: '', tags: ['Spring AI','Ollama','RAG','Guardrails'],
+  { title: 'Spring AI with Ollama', ...links('SpringAI'), tags: ['Spring AI','Ollama','RAG','Guardrails'],
     context: 'Experiments with running local LLMs inside Spring Boot services.',
     highlights: ['RAG and agentic workflows','Output guardrails','LLMOps exploration'],
     flow: ['Spring Boot service','Spring AI','Ollama model','Guardrails'],
     deep: ['An experimental project for exploring these patterns, not a production system.'] },
-  { title: 'QR Code Generator', live: '', repo: '', tags: ['Jenkins','Docker Compose','Spring Boot','React','Vite'],
+  { title: 'QR Code Generator', ...links('qr-code-generator'), tags: ['Jenkins','Docker Compose','Spring Boot','React','Vite'],
     context: 'An automated path from commit to running containers.',
     highlights: ['Automated build and test','Container deployment pipeline'],
     flow: ['Git','Jenkins build and test','Docker Compose deploy'],

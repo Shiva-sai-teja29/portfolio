@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { projects, profile } from '../data/resumeData';
 import { Section, Tags, Ext } from './ui';
+const ExtIcon = () => <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-2 h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 4h6v6M20 4l-9 9M19 14v6H4V5h6" /></svg>;
 function DeepDive({ p, onClose }) {
   const ref = useRef(null);
   useEffect(() => { ref.current.showModal(); }, []);
@@ -26,10 +27,13 @@ export default function Projects() {
             <p className="text-muted">{p.context}</p>
             <Tags items={p.tags} />
             <ul className="list-disc space-y-1 pl-5 text-sm">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
-            <div className="mt-auto flex flex-wrap gap-3">
-              <button className="btn primary" onClick={() => setOpen(p)}>Deep dive</button>
-              {p.live && <Ext href={p.live}>Live demo</Ext>}
-              <Ext href={p.repo || profile.github}>{p.repo ? 'GitHub repo' : 'GitHub profile'}</Ext>
+            <div className="mt-auto flex flex-wrap items-center gap-3">
+              {p.live
+                ? <a className="btn primary" href={p.live} target="_blank" rel="noopener noreferrer" aria-label={`Live application: ${p.title} (opens in a new tab)`}>Live Application<ExtIcon /></a>
+                : <span className="tag">Source only</span>}
+              <Ext href={p.repo || profile.github}>GitHub repo</Ext>
+              {p.details && <Ext href={p.details}>More details</Ext>}
+              <button className="btn" onClick={() => setOpen(p)}>Deep dive</button>
             </div>
           </article>
         ))}

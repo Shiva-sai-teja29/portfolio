@@ -12,6 +12,7 @@ Set VITE_WEB3FORMS_KEY in the host's environment settings. For GitHub Pages, pub
 ## Structure
     index.html, vite.config.js, tailwind.config.js, postcss.config.js
     public/resume.pdf
+    public/profile.jpg           your photo (path set by profile.photo)
     src/main.jsx, App.jsx, index.css
     src/data/resumeData.js      all personal text
     src/components/             Navbar, Hero, Projects, Experience, Skills, Contact, ui
