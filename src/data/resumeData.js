@@ -1,23 +1,24 @@
 export const profile = {
   name: 'Shiva Sai Teja Paripelli', mono: 'SP', photo: 'profile.jpg', location: 'Hyderabad, Telangana, India',
-  headline: 'I build and operate Java and Spring Boot services for transportation and logistics.',
-  summary: 'Software engineer with 3+ years on enterprise microservices for a Fortune 500 platform: REST APIs, Apache Kafka, SQL tuning, production observability and React frontends.',
-  availability: 'Open to Backend / Full-Stack / AI Engineering roles',
+  headline: 'Building Scalable Enterprise Applications | Java & Spring Boot Developer | Full Stack Engineering | Cloud & AI Enthusiast',
+  summary: 'I am a Software Developer with 3+ years of experience at Tata Consultancy Services (TCS), specializing in Java, Spring Boot, REST APIs, and full-stack development. Experienced in building and maintaining enterprise applications using React, Angular, Sencha Ext JS, and IBM DB2. Contributed to delivering business enhancements, Java 8-to-17 modernization, Ping Identity-based access control, and Datadog monitoring. Skilled in production troubleshooting, root cause analysis, Jenkins, GitHub, and CI/CD workflows. Passionate about building scalable applications, solving real-world engineering problems, and exploring Generative AI, Spring AI, and modern software development practices.',
+  availability: 'Open to Java Backend / Java Full-Stack / AI Engineering roles',
   email: 'shivaparipelli29@gmail.com',
+  mobile: '+91 7997106529',
   github: 'https://github.com/Shiva-sai-teja29',
   linkedin: 'https://linkedin.com/in/paripelli-shiva-sai-teja-346668250',
 };
 export const stack = {
-  backend: ['Java', 'Spring Boot', 'Spring Security', 'Hibernate'],
-  messaging: ['Apache Kafka (KRaft, DLT)'],
+  backend: ['Java', 'Spring Boot', 'RESTful APIs','Spring Data JPA','Spring AI', 'Spring Security'],
+  messaging: ['Apache Kafka', 'IBM MQ'],
   data: ['Azure SQL', 'PostgreSQL', 'MongoDB', 'Redis'],
-  ops: ['AWS', 'Docker', 'Jenkins', 'Datadog', 'Splunk'],
+  ops: ['AWS', 'Docker', 'Jenkins', 'Datadog', 'Splunk', 'Grok build', 'Claude AI'],
 };
 // Empty `live` shows a "Source only" badge instead of the button.
 const gh = 'https://github.com/Shiva-sai-teja29';
 const links = (name, live = '') => ({ live, repo: `${gh}/${name}`, details: `${gh}/${name}/blob/main/README.md` });
 export const projects = [
-  { title: 'FinTrack', ...links('FinTrack', 'https://daily-finance-tracking.netlify.app/'), tags: ['Java','Spring Boot','Spring Security','JWT','Actuator','Docker','React','TypeScript','Netlify'],
+  { title: 'FinTrack', ...links('FinTrack', 'https://daily-finance-tracking.netlify.app/'), tags: ['Java','Spring Boot','Spring Security','JWT','Actuator','Docker','React','JavaScript','Hibernate'],
     context: 'A full-stack personal finance management platform, live in production.',
     highlights: ['Layered Spring Boot backend with REST APIs','Stateless JWT with short-lived access and refresh tokens','Versioned, rollback-safe Docker releases (v1.2 to v1.4+)'],
     flow: ['React + TypeScript','REST API','Controller','Service','Repository','Database'],
@@ -44,25 +45,28 @@ export const projects = [
     deep: ['Covers a Spring Boot backend and a React/Vite frontend.'] },
 ];
 export const experience = [{
-  company: 'Tata Consultancy Services (TCS)', role: 'Software Engineer (Java Full Stack & AI-Native Developer)',
+  company: 'Tata Consultancy Services (TCS)', role: 'Systems Engineer',
   dates: 'Dec 2023 – Present', location: 'Chennai / Hyderabad, India', domain: 'Transportation and logistics, Fortune 500 client',
   stats: [['30%','lower query latency'],['30 min','cut from mean resolution time'],['50+','incidents and requests resolved'],['25','Datadog monitors, 4 apps']],
   points: [
-    'Own enterprise features end to end: requirements, design specs, implementation, testing, release and support.',
-    'Independent technical ownership since Apr 2025 of Spring Boot, logging and monitoring enhancements.',
-    'Build REST APIs and microservices with Spring Security and Ping Identity access control, integrated with React and legacy systems.',
-    'Tune Azure SQL models and queries, reducing execution latency by 30%.',
-    'Debug production with Datadog and Splunk, cutting mean resolution time by 30 minutes; support 10+ business user groups, including DR testing.',
-    'Built 4 Datadog dashboards and an organization-wide logging framework with monitoring SOPs.',
-    'Automate quality and deployment with JUnit, Mockito, SonarQube, Jenkins and Docker; review all AI-generated code.',
+    'Developed and enhanced RESTful APIs using Java and Spring Boot, delivering business requirements and application improvements.',
+    'Worked on frontend development using React, Angular, and Sencha Ext JS, supporting full-stack application development.',
+    'Designed and implemented database changes and queries using IBM DB2, supporting application functionality and business requirements.',
+    'Delivered 8–10 end-user enhancements and user stories by collaborating with business stakeholders, understanding requirements, and implementing solutions.',
+    'Contributed to application modernization by upgrading Java applications from Java 8 to Java 17.',
+    'Implemented role-based access control using Ping Identity (PingID) across enterprise applications.',
+    'Integrated application logging with Datadog, creating monitoring dashboards, configuring alerts, and supporting production observability.',
+    'Performed production support, troubleshooting, root cause analysis, and defect resolution to ensure application stability.',
+    'Worked with Jenkins and GitHub for version control, collaborative development, code reviews, and CI/CD deployment workflows.',
+    'Collaborated with cross-functional teams, participated in requirement discussions, and leveraged AI-powered development tools to improve development productivity.',
   ],
 }];
 export const skills = [
-  ['Backend and frameworks','md:col-span-2',['Spring Boot','Spring MVC','Spring Data JPA','Hibernate','Spring Security','Actuator','Microservices','REST APIs','OAuth 2.0','JWT','RBAC','Ping Identity']],
+  ['Backend and frameworks','md:col-span-2',['Spring Boot','Spring MVC','Spring Data JPA','Hibernate','Spring Security','Actuator','Microservices','REST APIs','OAuth 2.0','JWT','RBAC']],
   ['Languages','',['Java','SQL','JavaScript']],
   ['Data and messaging','',['Apache Kafka','Azure SQL','PostgreSQL','MongoDB','Redis','Query optimization']],
   ['AI engineering','md:col-span-2',['Claude','Cursor AI','Microsoft Copilot','Spring AI','Ollama','RAG','Agentic workflows','Guardrails']],
-  ['Cloud, DevOps and observability','md:col-span-2',['AWS','Azure Blob Storage','Docker','Docker Compose','Jenkins','Git','Maven','Gradle','Datadog','Splunk','DR testing']],
+  ['Cloud, DevOps and observability','md:col-span-2',['AWS','Azure SQL','Docker','Docker Compose','Jenkins','Git','Maven','Gradle','Datadog','Splunk','DR testing']],
   ['Frontend and testing','',['React','JUnit','Mockito','SonarQube','Postman','SoapUI','Bruno']],
 ];
 export const credentials = [
@@ -70,6 +74,12 @@ export const credentials = [
   'Claude Certified Associate – Foundations (Nov 2026)',
   'Claude Certified Developer – Foundations (Dec 2026)',
   'Claude Certified Developer – Professional (Dec 2026)',
-  'TCS Technical Excellence Award and On the Spot Award',
+  'TCS Technical Excellence Award (Feb 2026)',
+  'TCS On the Spot Award (June 2026)',
 ];
-export const education = 'B.Tech, Electronics and Communication Engineering, TKR College of Engineering and Technology (2019–2023), CGPA 7.98';
+export const education = [
+'Bachelor of Technology',
+'Electronics and Communication Engineering',
+'TKR College of Engineering and Technology (2019–2023)',
+'CGPA 7.98',
+];

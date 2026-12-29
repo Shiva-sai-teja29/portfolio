@@ -4,11 +4,16 @@ import { Section, Ext } from './ui';
 const KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 export default function Contact() {
   const [copied, setCopied] = useState('Copy email');
+  const [copied1, setCopied1] = useState('Copy mobile');
   const [status, setStatus] = useState('');
   const copy = async () => {
     try { await navigator.clipboard.writeText(profile.email); setCopied('Copied'); }
     catch { setCopied('Select the address to copy'); }
   };
+  const copy1 = async () => {
+      try { await navigator.clipboard.writeText(profile.mobile); setCopied1('Copied'); }
+      catch { setCopied('Select the address to copy'); }
+    };
   const send = async (e) => {
     e.preventDefault();
     const form = e.currentTarget;
@@ -27,7 +32,10 @@ export default function Contact() {
       <div className="grid gap-5 md:grid-cols-2">
         <div className="space-y-4">
           <p className="break-all font-mono">{profile.email}</p>
-          <div className="flex flex-wrap gap-3"><button className="btn primary" onClick={copy}>{copied}</button><Ext href={profile.github}>GitHub</Ext><Ext href={profile.linkedin}>LinkedIn</Ext></div>
+          <p className="break-all font-mono">{profile.mobile}</p>
+          <div className="flex flex-wrap gap-3"><button className="btn primary" onClick={copy}>{copied}</button>
+          <div className="flex flex-wrap gap-3"><button className="btn primary" onClick={copy1}>{copied1}</button></div>
+          <Ext href={profile.linkedin}>LinkedIn</Ext></div>
           <p className="text-muted">{profile.location}</p>
         </div>
         <form onSubmit={send} className="card space-y-3">
